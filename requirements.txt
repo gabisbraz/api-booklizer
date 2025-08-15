@@ -1,0 +1,13 @@
+pandas
+uvicorn
+fastapi
+httpx
+sqlalchemy
+pydantic
+pytest
+pytest-asyncio
+pytest-cov
+pytest-mock
+pytest-httpx
+pytest-sugar
+pytest-factory
