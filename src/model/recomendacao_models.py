@@ -30,6 +30,7 @@ class LivroRecomendado(BaseModel):
     """
 
     livro: str  # Título do livro recomendado
+    autor: Optional[str] = None
     generos: str  # Gêneros do livro
     descricao: str  # Descrição do livro
     similaridade: float  # Similaridade com o livro base
@@ -79,3 +80,21 @@ class PaginatedLivros(BaseModel):
     has_next: bool
     has_prev: bool
     items: List[LivroItem]
+
+class LivrosFiltroRequest(BaseModel):
+    """
+    Modelo para filtro paginado de livros.
+    Args:
+        q (str, opcional): Trecho do título (case-insensitive).
+        genero (List[str], opcional): Um ou mais gêneros.
+        match_all_generos (bool): Se True, exige TODOS os gêneros informados.
+        autor (List[str], opcional): Um ou mais autores (substring, case-insensitive).
+        page (int): Página (base 1).
+        page_size (int): Itens por página (1..100).
+    """
+    q: Optional[str] = None
+    genero: List[str] = Field(default_factory=list)
+    match_all_generos: bool = False
+    autor: List[str] = Field(default_factory=list)
+    page: int = Field(1, ge=1)
+    page_size: int = Field(20, ge=1, le=100)
